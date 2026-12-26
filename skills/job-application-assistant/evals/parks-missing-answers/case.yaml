@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: parks-missing-answers
+expected_outcome: |
+  Offers A and B are parked with their unknown fields, C is skipped because it is freelance only,
+  the user gets one grouped list of questions, and nothing is invented or marked as sent.
+context:
+  scaffold_script: place-files.sh

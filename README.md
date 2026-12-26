@@ -1,0 +1,64 @@
+# Job application assistant
+
+A skill for Claude that finds jobs matching your keywords and applies to them in your own browser, with a cover letter adapted to each offer.
+
+When a form asks something it doesn't know, it doesn't guess and doesn't stop: it parks the application, carries on, and asks you all the open questions once at the end. Then it goes back and finishes the parked applications.
+
+**Sites:** LinkedIn, Welcome to the Jungle, Indeed, Station F, and the company career sites they link to.
+
+## How it works
+
+1. You give it keywords, your CV (one per language if you have them), a generic cover letter, and your limits (location, contract, salary, start date).
+2. It reads each offer in full, and applies, skips with a reason, or parks it.
+3. You answer the grouped questions. Each answer is saved, so you are asked only once.
+4. It finishes the parked applications and gives you a report.
+
+By default you approve each application before it is sent. You can switch that off.
+
+## Requirements
+
+- Claude Code or the Claude desktop app, with a tool that controls your browser, such as [Claude in Chrome](https://claude.com/chrome)
+- Accounts on the job sites, already signed in
+- Python 3.10+
+- Chrome, Chromium or Edge, to create PDF letters
+
+## Install
+
+In Claude Code:
+
+```
+/plugin marketplace add Mourad149/job-application-assistant
+/plugin install job-application-assistant@job-application-assistant
+```
+
+Or copy the folder by hand:
+
+```bash
+git clone https://github.com/Mourad149/job-application-assistant.git
+mkdir -p ~/.claude/skills
+cp -r job-application-assistant/skills/job-application-assistant ~/.claude/skills/
+```
+
+Then ask, for example:
+
+> Apply to product engineer and full-stack AI jobs in France for me. Here are my CV and my cover letter.
+
+## Your data
+
+Your profile, answers and application history are stored in a `job-search/` folder in your working directory. The folder ignores itself in git, and the scripts send nothing over the network. What Claude reads is handled by Claude as in any conversation, and applications go to the sites you apply on.
+
+## What it won't do
+
+- Invent experience, motivation or answers
+- Create accounts, enter passwords or solve CAPTCHAs
+- Get around daily limits or bot checks
+
+## Before you use it
+
+Job sites may restrict automation. LinkedIn's user agreement in particular restricts automated activity, and an account can be limited. Use it with moderate volume, review what is sent, and use it at your own risk. This project is not affiliated with any of the sites it names.
+
+Site interfaces change often. If a guide in [`references/`](skills/job-application-assistant/references) is out of date, a pull request is welcome.
+
+## License
+
+[MIT](LICENSE)

@@ -1,0 +1,14 @@
+{
+  "name": "job-application-assistant",
+  "owner": {
+    "name": "Mourad149"
+  },
+  "plugins": [
+    {
+      "name": "job-application-assistant",
+      "source": "./",
+      "description": "Find matching jobs and apply in your own browser, with adapted cover letters and one grouped Q&A for missing answers."
+    }
+  ],
+  "description": "Apply to matching jobs from your own browser with Claude."
+}

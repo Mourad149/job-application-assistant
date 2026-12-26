@@ -1,0 +1,7 @@
+job-search/
+*.pdf
+*.docx
+.DS_Store
+__pycache__/
+*.skill
+evals/results/
