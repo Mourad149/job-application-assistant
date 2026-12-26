@@ -9,10 +9,18 @@ Apply to well-matched jobs for the user, truthfully, without stopping at every u
 
 ## What you need
 
-- A browser tool that drives the user's browser, where they are already signed in. In Claude Code or the Claude desktop app this is usually Claude in Chrome. If there is none, say so and work in *prepare only* mode: judge the offers the user supplies, write the letters, park and ask, but submit nothing.
+- Google Chrome (or another Chromium browser) with the Claude in Chrome extension, connected to this session, and the user signed in to the job sites.
 - Python 3.10+ for the scripts (standard library only). Google Chrome, Chromium or Edge for PDF letters: `letter.py` runs it in the background without opening a window. If none is available, give the user the letter text to export themselves.
 
 In the commands below, `<skill>` is the folder that holds this file.
+
+## 0. Check the browser
+
+Before asking anything else, check that browser tools are available and can list the user's tabs. If they can, go on without mentioning setup.
+
+If not, read `references/browser-setup.md` and guide the user: offer to open the Chrome download page if they have no browser, then the extension's page in the Chrome Web Store. Open a page only after they agree, and let them do the installing and signing in.
+
+If they decline, or no browser can be used here, work in *prepare only* mode: judge the offers the user supplies, write the letters, park and ask, but submit nothing.
 
 ## 1. Intake
 

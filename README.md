@@ -17,10 +17,10 @@ By default you approve each application before it is sent. You can switch that o
 
 ## Requirements
 
-- Claude Code or the Claude desktop app, with a tool that controls your browser, such as [Claude in Chrome](https://claude.com/chrome)
+- Claude Code or the Claude desktop app, with a paid Claude plan
+- [Google Chrome](https://www.google.com/chrome/) and the [Claude in Chrome extension](https://chromewebstore.google.com/detail/claude/fcoeoabgfenejglbffodgkkbkcdhcgfn). If either is missing, the skill offers to open the install page and guides you through it
 - Accounts on the job sites, already signed in
 - Python 3.10+
-- Chrome, Chromium or Edge, to create PDF letters
 
 ## Install
 
