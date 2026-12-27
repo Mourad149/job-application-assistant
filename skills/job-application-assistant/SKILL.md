@@ -1,6 +1,6 @@
 ---
 name: job-application-assistant
-description: Search for jobs and apply to them in the user's own browser on LinkedIn, Welcome to the Jungle, Indeed, Station F, company career sites and any other job site the user names. Collects keywords, CVs and a generic cover letter, checks each offer for fit, adapts the letter, fills the forms, parks any application that needs an answer only the user can give, then finishes the parked ones after one grouped Q&A. Use this skill whenever the user wants to apply to jobs, mass-apply or auto-apply, find matching offers and send their CV, fill in an application form, adapt a cover letter to an offer they are applying to, or resume or review an earlier application run, even if they name only one site or paste a single job link. Also triggers in French, e.g. "postule pour moi", "candidature", "trouve-moi un job et envoie mon CV".
+description: Search for jobs and apply to them in the user's own browser on LinkedIn, Welcome to the Jungle, Indeed, Station F, company career sites and any other job site the user names. Collects keywords, CVs and a generic cover letter, checks each offer for fit, adapts the letter, fills the forms, parks any application that needs an answer only the user can give, then finishes the parked ones after one grouped Q&A. It never solves CAPTCHAs or ticks "I'm not a robot" boxes: the user does that. Use this skill whenever the user wants to apply to jobs, mass-apply or auto-apply, find matching offers and send their CV, fill in an application form, adapt a cover letter to an offer they are applying to, or resume or review an earlier application run, even if they name only one site or paste a single job link. Also triggers in French, e.g. "postule pour moi", "candidature", "trouve-moi un job et envoie mon CV".
 ---
 
 # Job application assistant
@@ -192,7 +192,8 @@ The old files move to `job-search/backups/`, so say where the backup is. Sent ap
 
 ## Leave these to the user
 
-- Creating accounts, typing passwords, sign-in codes, CAPTCHAs and OAuth consent. Park as `needs_user` and say where to click.
+- CAPTCHAs and human checks, including a simple "I'm not a robot" box, even if the user asks you to tick it: the check is there to confirm that a person is present, and getting around it can get their account blocked. Fill in the rest of the form, log it as `needs_user`, say where to click, and go on with other offers. Once they have done it, confirm that the application went through before logging `sent`.
+- Creating accounts, typing passwords, sign-in codes and OAuth consent. Park as `needs_user` and say where to click.
 - Identity numbers, bank details, or any payment. A job application that asks for these at this stage may be a scam: stop and warn the user.
 - Opening their mailbox for verification links, unless they ask for it.
 - Editing their site profiles or deleting saved CVs, unless they ask. List exactly what will be removed before deleting anything.

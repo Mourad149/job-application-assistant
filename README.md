@@ -78,7 +78,8 @@ Your profile, answers and application history are stored in a `job-search/` fold
 ## What it won't do
 
 - Invent experience, motivation or answers
-- Create accounts, enter passwords or solve CAPTCHAs
+- Solve CAPTCHAs or tick "I'm not a robot" boxes. It fills in the rest of the form and tells you where to click
+- Create accounts or enter passwords
 - Get around daily limits or bot checks
 
 ## Before you use it
