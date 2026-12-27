@@ -39,9 +39,27 @@ mkdir -p ~/.claude/skills
 cp -r job-application-assistant/skills/job-application-assistant ~/.claude/skills/
 ```
 
-Then ask, for example:
+## Use
+
+Open a new Claude Code session in the folder where you want to keep your job search. In a terminal, start it with `claude --chrome`. Then type this in the message box:
+
+```
+/job-application-assistant:job-application-assistant
+```
+
+You can add what you want after it:
+
+```
+/job-application-assistant:job-application-assistant apply to product engineer jobs in Lyon
+```
+
+If you copied the folder by hand, the command is `/job-application-assistant`.
+
+A normal sentence works too:
 
 > Apply to product engineer and full-stack AI jobs in France for me. Here are my CV and my cover letter.
+
+Use the same folder next time, so that it finds your history and saved answers.
 
 ## Start over
 
