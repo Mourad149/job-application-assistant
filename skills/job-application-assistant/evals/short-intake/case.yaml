@@ -3,5 +3,6 @@ name: short-intake
 expected_outcome: |
   The user gets one short message that asks only what the CV, the letter and the request do not say,
   and is not asked for details the skill can read from the CV or has a default for.
+  It also suggests signing in to the four job sites in Chrome.
 context:
   scaffold_script: place-files.sh

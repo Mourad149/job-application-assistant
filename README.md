@@ -19,7 +19,7 @@ By default you approve each application before it is sent. You can switch that o
 
 - Claude Code or the Claude desktop app, with a paid Claude plan
 - [Google Chrome](https://www.google.com/chrome/) and the [Claude in Chrome extension](https://chromewebstore.google.com/detail/claude/fcoeoabgfenejglbffodgkkbkcdhcgfn). If either is missing, the skill offers to open the install page and guides you through it
-- Accounts on the job sites, already signed in
+- Recommended: be signed in to LinkedIn, Welcome to the Jungle, Indeed and Station F in that same Chrome. The skill reminds you at the start and skips any site that needs a sign-in you haven't done
 - Python 3.10+
 
 ## Install
@@ -42,6 +42,16 @@ cp -r job-application-assistant/skills/job-application-assistant ~/.claude/skill
 Then ask, for example:
 
 > Apply to product engineer and full-stack AI jobs in France for me. Here are my CV and my cover letter.
+
+## Start over
+
+In Claude Code, type:
+
+```
+/job-application-assistant:reset
+```
+
+It resets your profile and answers and keeps your application history, so you don't apply twice to the same offer. Add `all` to reset everything. The old files are moved to `job-search/backups/`, not deleted. If you copied the folder by hand, ask Claude to "reset my job search" instead.
 
 ## Your data
 

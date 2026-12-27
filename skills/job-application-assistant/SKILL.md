@@ -9,7 +9,7 @@ Apply to well-matched jobs for the user, truthfully, without stopping at every u
 
 ## What you need
 
-- Google Chrome (or another Chromium browser) with the Claude in Chrome extension, connected to this session, and the user signed in to the job sites.
+- Google Chrome (or another Chromium browser) with the Claude in Chrome extension, connected to this session. Ideally the user is signed in to all four job sites there.
 - Python 3.10+ for the scripts (standard library only). Google Chrome, Chromium or Edge for PDF letters: `letter.py` runs it in the background without opening a window. If none is available, give the user the letter text to export themselves.
 
 In the commands below, `<skill>` is the folder that holds this file.
@@ -20,7 +20,20 @@ Before asking anything else, check that browser tools are available and can list
 
 If not, read `references/browser-setup.md` and guide the user: offer to open the Chrome download page if they have no browser, then the extension's page in the Chrome Web Store. Open a page only after they agree, and let them do the installing and signing in.
 
-If they decline, or no browser can be used here, work in *prepare only* mode: judge the offers the user supplies, write the letters, park and ask, but submit nothing.
+If they decline to install anything, or no browser can be used here, work in *prepare only* mode: judge the offers the user supplies, write the letters, park and ask, but submit nothing.
+
+### Suggest signing in to all four sites
+
+In your first message, also for a returning user, suggest that the user signs in, in that same Chrome window, to:
+
+- LinkedIn: <https://www.linkedin.com>
+- Welcome to the Jungle: <https://www.welcometothejungle.com>
+- Indeed: <https://www.indeed.com>, or their country's version
+- Station F: <https://jobs.stationf.co>, if it asks for an account
+
+Say why in one line: being signed in everywhere gives more offers, shows where they already applied, and avoids stops in the middle of the run. Offer to open the four pages in tabs, and open them only if they agree. They sign in or create accounts themselves. If they named only some sites, suggest only those.
+
+This is a suggestion, not a condition. When the run starts, look at each site once. Use the ones that work, skip the ones that need a sign-in, and name those in the progress line and the report so that the user can sign in and continue there.
 
 ## 1. Intake
 
@@ -162,6 +175,17 @@ Only store reusable facts with `answer`. For something that applies to one compa
 ## 6. Report
 
 Run `tracker.py report` and give the user: applications sent (company, role, link), what waits on them and exactly what to do, what was skipped and why, and anything they should be ready to discuss in an interview, such as a gap mentioned in a letter.
+
+## Start over
+
+When the user asks to reset, reinitialize or start from zero, ask which they want: *profile and answers only* (recommended, since the history prevents applying twice to the same offer) or *everything*. After a clear yes:
+
+```bash
+python3 <skill>/scripts/tracker.py reset          # profile and answers
+python3 <skill>/scripts/tracker.py reset --all    # also history and letters
+```
+
+The old files move to `job-search/backups/`, so say where the backup is. Sent applications are not withdrawn. Then begin the intake again.
 
 ## Leave these to the user
 

@@ -105,6 +105,25 @@ def cmd_init(store, args):
     print(f"Ready: {store.dir.resolve()} (existing files kept, ignored by git)")
 
 
+def cmd_reset(store, args):
+    """Start over. Old files are moved to backups/, never deleted."""
+    if not store.dir.is_dir() or not (store.dir / "applications.json").exists():
+        sys.exit(f"{store.dir} is not a job search folder. Nothing was changed.")
+    names = ["profile.json", "answers.json"] + (["applications.json", "letters"] if args.all else [])
+    base = store.dir / "backups" / datetime.now().strftime("%Y%m%d-%H%M%S")
+    backup, n = base, 1
+    while backup.exists():
+        n += 1
+        backup = base.with_name(f"{base.name}-{n}")
+    backup.mkdir(parents=True)
+    for name in names:
+        if (store.dir / name).exists():
+            os.replace(store.dir / name, backup / name)
+    cmd_init(store, args)
+    print(f"Reset: {'everything' if args.all else 'profile and answers; application history kept'}")
+    print(f"Backup: {backup.resolve()}")
+
+
 def cmd_seen(store, args):
     exact, others = matches(store.apps(), args.company, args.title, args.url)
     print("SEEN " + line(exact) if exact else "NEW")
@@ -184,6 +203,10 @@ def main():
     p.add_argument("--dir", default=os.environ.get("JOB_SEARCH_DIR", "job-search"))
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("init").set_defaults(fn=cmd_init)
+
+    s = sub.add_parser("reset", help="start over; old files are moved to backups/")
+    s.add_argument("--all", action="store_true", help="also reset the application history and letters")
+    s.set_defaults(fn=cmd_reset)
 
     def offer(name, fn, strict=True):
         s = sub.add_parser(name)
