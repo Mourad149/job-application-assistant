@@ -13,7 +13,7 @@ PROFILE = {
     "first_name": "", "last_name": "", "email": "", "phone": "", "address": "", "headline": "",
     "links": {}, "cvs": {"en": "", "fr": ""}, "generic_letter": "",
     "search": {"keywords": [], "related_titles_ok": True, "locations": [], "remote": "", "sites": [],
-               "contract": "", "salary": "", "start_date": "", "avoid_companies": [], "max_applications": None},
+               "contract": [], "salary": "", "start_date": "", "avoid_companies": [], "max_applications": None},
     "submit_mode": "review",
 }
 

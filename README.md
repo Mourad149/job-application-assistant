@@ -8,8 +8,8 @@ When a form asks something it doesn't know, it doesn't guess and doesn't stop: i
 
 ## How it works
 
-1. You give it keywords, your CV (one per language if you have them), a generic cover letter, and your limits (location, contract, salary, start date).
-2. It reads each offer in full, and applies, skips with a reason, or parks it.
+1. You give it keywords, your CV (one per language if you have them), a generic cover letter, the contract types you accept (permanent, fixed-term, freelance, internship...), and your limits (location, salary, start date).
+2. It reads each offer in full, and applies, skips with a reason, or parks it. It keeps going until you stop it, or until there are no more results.
 3. You answer the grouped questions. Each answer is saved, so you are asked only once.
 4. It finishes the parked applications and gives you a report.
 

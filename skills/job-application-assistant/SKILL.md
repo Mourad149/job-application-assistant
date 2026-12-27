@@ -24,7 +24,7 @@ If they decline, or no browser can be used here, work in *prepare only* mode: ju
 
 ## 1. Intake
 
-Look first for a `job-search/` folder in the working directory. If it exists, this is a returning user: run `tracker.py report`, summarise it, and ask only for what changed.
+Look first for a `job-search/` folder in the working directory. If it exists, this is a returning user: run `tracker.py report`, summarise it, and ask only for what changed. If `search.contract` in `profile.json` is empty, ask for it before searching.
 
 Otherwise collect the items below. Ask in one message, only for what the user has not already given, and offer sensible defaults:
 
@@ -32,8 +32,9 @@ Otherwise collect the items below. Ask in one message, only for what the user ha
 2. **CV files**: one per language if they have them, as PDF or DOCX, since many sites refuse other formats.
 3. **Generic cover letter**: file or pasted text.
 4. **Where**: countries, cities, remote, and which sites (default: all four).
-5. **Limits**: contract type, salary range, start date, companies to avoid (add the current employer yourself and say so), maximum number of applications.
-6. **How to submit**: *review each one* before it is sent, or *send matches without asking again*. Default to review. Sending is done in the user's name and cannot be undone, so only their own clear choice in chat turns review off.
+5. **Contract type**: always ask, unless they already said. Name the options that exist in their country and let them pick several: in France CDI, CDD, freelance, *alternance* or internship; elsewhere permanent, fixed-term, contract or internship. Also ask full-time or part-time if it is unclear. Do not assume permanent: the answer decides which offers are read at all. Save every accepted type in `search.contract`.
+6. **Limits**: salary range, start date, companies to avoid (add the current employer yourself and say so). Mention that the run continues until they stop it or the results run out, unless they want a maximum number of applications.
+7. **How to submit**: *review each one* before it is sent, or *send matches without asking again*. Default to review. Sending is done in the user's name and cannot be undone, so only their own clear choice in chat turns review off.
 
 Then set up the private folder:
 
@@ -51,7 +52,7 @@ python3 <skill>/scripts/tracker.py answer --key work_authorization --question "A
 
 ## 2. Find and judge offers
 
-Read the guide for a site just before you use it:
+Set the site's contract filter to the accepted types when it has one, and still check each description, since filters and tags are often wrong. Read the guide for a site just before you use it:
 
 | Site | Guide |
 |---|---|
@@ -66,10 +67,28 @@ For each offer:
 2. Read the whole description, not only the title.
 3. Decide:
    - **Apply** when the core of the role matches and the gaps are things a candidate could reasonably have. Requirements lists are wish lists, so one missing tool is not a reason to skip. Mention an important gap honestly in the letter.
-   - **Skip** on a hard conflict: contract type, a location the user ruled out, a mandatory qualification or language they lack, a seniority far from theirs, an avoided company.
+   - **Skip** on a hard conflict: a contract type not in `search.contract`, a location the user ruled out, a mandatory qualification or language they lack, a seniority far from theirs, an avoided company.
+   - **Contract not stated, or several offered**: if one of the types offered is accepted, apply and choose that one in the form. If none is stated, apply and mention it in the report.
    - **Salary not stated**: this is common and not a reason to skip. Apply, and mention it in the report.
    - **Unsure**: park it with a question.
 4. Log the result with a reason. Users notice when many offers are skipped, and a logged reason lets them loosen the criteria.
+
+### Keep going until the user stops you or the results run out
+
+A finished batch is not the end of the run. After each one, send a short progress line (sent, parked, skipped) and carry on without asking whether to continue. Work through this order:
+
+1. Every results page for the current keyword, site and place, until a page brings nothing new.
+2. The next keyword, including related titles when `related_titles_ok` is true.
+3. The next place the user accepted.
+4. The next site.
+
+The run ends only when:
+
+- the user says stop, or a number they asked for is reached. "Apply to 10 jobs" means 10 confirmed applications;
+- every combination of keyword, place and site is exhausted. Say so, and list what was searched;
+- every remaining site is blocked by a daily limit, a warning, a bot check or a sign-in. Say which, and when to try again.
+
+Do not lower the bar for a match to keep the run alive, and do not widen the places, salary or contract yourself: suggest that in the report instead. In review mode, prepare the next offers while earlier ones wait for a yes. If the session itself has to end, log everything first and note which keyword, site and page comes next, so that the next run starts there.
 
 ## 3. Prepare
 
@@ -112,7 +131,7 @@ Use the same key for the same question across companies, so that the user is ask
 
 ## 5. Q&A, then finish the parked ones
 
-When the search is finished, or the user comes back:
+When the search has run out of results, or the user stops it or comes back:
 
 1. `tracker.py questions` lists each open question once, with the companies that wait on it, most useful first.
 2. Ask them all in one message. For essay questions ask for rough notes and offer to write them up. The user may skip any.
