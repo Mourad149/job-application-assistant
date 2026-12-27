@@ -1,6 +1,6 @@
 ---
 name: job-application-assistant
-description: Search for jobs and apply to them in the user's own browser on LinkedIn, Welcome to the Jungle, Indeed, Station F and company career sites. Collects keywords, CVs and a generic cover letter, checks each offer for fit, adapts the letter, fills the forms, parks any application that needs an answer only the user can give, then finishes the parked ones after one grouped Q&A. Use this skill whenever the user wants to apply to jobs, mass-apply or auto-apply, find matching offers and send their CV, fill in an application form, adapt a cover letter to an offer they are applying to, or resume or review an earlier application run, even if they name only one site or paste a single job link. Also triggers in French, e.g. "postule pour moi", "candidature", "trouve-moi un job et envoie mon CV".
+description: Search for jobs and apply to them in the user's own browser on LinkedIn, Welcome to the Jungle, Indeed, Station F, company career sites and any other job site the user names. Collects keywords, CVs and a generic cover letter, checks each offer for fit, adapts the letter, fills the forms, parks any application that needs an answer only the user can give, then finishes the parked ones after one grouped Q&A. Use this skill whenever the user wants to apply to jobs, mass-apply or auto-apply, find matching offers and send their CV, fill in an application form, adapt a cover letter to an offer they are applying to, or resume or review an earlier application run, even if they name only one site or paste a single job link. Also triggers in French, e.g. "postule pour moi", "candidature", "trouve-moi un job et envoie mon CV".
 ---
 
 # Job application assistant
@@ -9,7 +9,7 @@ Apply to well-matched jobs for the user, truthfully, without stopping at every u
 
 ## What you need
 
-- Google Chrome (or another Chromium browser) with the Claude in Chrome extension, connected to this session. Ideally the user is signed in to all four job sites there.
+- Google Chrome (or another Chromium browser) with the Claude in Chrome extension, connected to this session. Ideally the user is signed in to the chosen job sites there.
 - Python 3.10+ for the scripts (standard library only). Google Chrome, Chromium or Edge for PDF letters: `letter.py` runs it in the background without opening a window. If none is available, give the user the letter text to export themselves.
 
 In the commands below, `<skill>` is the folder that holds this file.
@@ -22,18 +22,20 @@ If not, read `references/browser-setup.md` and guide the user: offer to open the
 
 If they decline to install anything, or no browser can be used here, work in *prepare only* mode: judge the offers the user supplies, write the letters, park and ask, but submit nothing.
 
-### Suggest signing in to all four sites
+### Choose the sites and suggest signing in
 
-In your first message, also for a returning user, suggest that the user signs in, in that same Chrome window, to:
+In your first message, name the sites you will search and ask whether the user wants to add others or replace any of them. Give one or two examples that are common in their country. For a returning user, name the sites saved in `search.sites` instead. These are the defaults:
 
 - LinkedIn: <https://www.linkedin.com>
 - Welcome to the Jungle: <https://www.welcometothejungle.com>
 - Indeed: <https://www.indeed.com>, or their country's version
 - Station F: <https://jobs.stationf.co>, if it asks for an account
 
-Say why in one line: being signed in everywhere gives more offers, shows where they already applied, and avoids stops in the middle of the run. Offer to open the four pages in tabs, and open them only if they agree. They sign in or create accounts themselves. If they named only some sites, suggest only those.
+If they do not answer, or `search.sites` is empty, use the defaults. Save the final list in `search.sites`, and search only the sites in it. Company sites that an offer links to are still fine.
 
-This is a suggestion, not a condition. When the run starts, look at each site once. Use the ones that work, skip the ones that need a sign-in, and name those in the progress line and the report so that the user can sign in and continue there.
+In the same message, suggest signing in to those sites in that same Chrome window. Say why in one line: being signed in everywhere gives more offers, shows where they already applied, and avoids stops in the middle of the run. Offer to open the pages in tabs, and open them only if they agree. They sign in or create accounts themselves. If they already named their sites, use those and do not ask again.
+
+Signing in is a suggestion, not a condition. When the run starts, look at each site once. Use the ones that work, skip the ones that need a sign-in, and name those in the progress line and the report so that the user can sign in and continue there.
 
 ## 1. Intake
 
@@ -41,7 +43,7 @@ Look first for a `job-search/` folder in the working directory. If it exists, th
 
 Otherwise ask for the CV (PDF or DOCX, one per language if they have several) and a generic cover letter, then only what those files cannot tell you. Send one short message, leave out anything already given, and let the user answer in a few words:
 
-1. **Jobs and places**: which titles, where, and is remote fine?
+1. **Jobs and places**: which titles, which cities or country, and is remote fine?
 2. **Contract**: which types? Name the ones used in their country and let them pick several (in France: CDI, CDD, freelance, *alternance*, internship). Do not assume permanent, because this decides which offers are read at all. Save every accepted type in `search.contract`.
 3. **Salary**: what range?
 4. **Start**: when could they start, or what is their notice period?
@@ -59,7 +61,7 @@ If they skip a question, start anyway. Without a contract type, ask that one aga
 | Name, email, phone, address, links, diploma, languages | The CV |
 | Years of experience, in total or with a tool | The dates of the CV jobs that name the tool, counting overlaps once and rounding down. If the CV does not tie the tool to dated work, park it: a missing tool may be an omission, not a zero |
 | Salary as a single figure | The top of their range, or the offer's maximum if that is lower but still within the range |
-| Related job titles, all four sites | Included, unless they named exact titles or sites only |
+| Related job titles | Included, unless they asked for exact titles only |
 | Companies to avoid | The current employer |
 | "How did you hear about us?" | The site where the offer was found |
 | Optional fields, consents and demographic questions | Left blank or declined |
@@ -88,6 +90,7 @@ Set the site's contract filter to the accepted types when it has one, and still 
 | Welcome to the Jungle, Station F | `references/wttj-stationf.md` |
 | Indeed | `references/indeed.md` |
 | Company sites (Ashby, Teamtailor, SmartRecruiters...) | `references/company-sites.md` |
+| Any other site the user added | `references/other-sites.md` |
 
 For each offer:
 
@@ -108,7 +111,7 @@ A finished batch is not the end of the run. After each one, send a short progres
 1. Every results page for the current keyword, site and place, until a page brings nothing new.
 2. The next keyword, including related titles when `related_titles_ok` is true.
 3. The next place the user accepted.
-4. The next site.
+4. The next site in `search.sites`.
 
 The run ends only when:
 

@@ -45,6 +45,6 @@ Confirm by listing the browser's tabs. If it still fails: restart Chrome, check 
 
 ## 4. Job sites
 
-Suggest that the user signs in to all four job sites in that same browser: LinkedIn, Welcome to the Jungle, Indeed and Station F. Step 0 of `SKILL.md` has the links and what to say. They create any missing account themselves.
+Suggest that the user signs in, in that same browser, to the job sites they chose: by default LinkedIn, Welcome to the Jungle, Indeed and Station F. Step 0 of `SKILL.md` has the links and what to say. They create any missing account themselves.
 
 If the user does not want to install anything, continue in *prepare only* mode.

@@ -4,7 +4,7 @@ A skill for Claude that finds jobs matching your keywords and applies to them in
 
 When a form asks something it doesn't know, it doesn't guess and doesn't stop: it parks the application, carries on, and asks you the open questions at the end, a few at a time. Then it goes back and finishes the parked applications.
 
-**Sites:** LinkedIn, Welcome to the Jungle, Indeed, Station F, and the company career sites they link to.
+**Sites:** LinkedIn, Welcome to the Jungle, Indeed and Station F by default, plus the company career sites they link to. You can add other job sites or replace these. Sites you add have no dedicated guide, so results may vary.
 
 ## How it works
 
@@ -19,7 +19,7 @@ By default you approve each application before it is sent. You can switch that o
 
 - Claude Code or the Claude desktop app, with a paid Claude plan
 - [Google Chrome](https://www.google.com/chrome/) and the [Claude in Chrome extension](https://chromewebstore.google.com/detail/claude/fcoeoabgfenejglbffodgkkbkcdhcgfn). If either is missing, the skill offers to open the install page and guides you through it
-- Recommended: be signed in to LinkedIn, Welcome to the Jungle, Indeed and Station F in that same Chrome. The skill reminds you at the start and skips any site that needs a sign-in you haven't done
+- Recommended: be signed in to the job sites you want to use in that same Chrome. The skill reminds you at the start and skips any site that needs a sign-in you haven't done
 - Python 3.10+
 
 ## Install
