@@ -4,8 +4,8 @@ For any site without its own guide, such as Hellowork, Apec, Cadremploi, Glassdo
 
 ## Before the first search
 
-1. Find the official address. If the name is ambiguous, or only a lookalike turns up, ask the user for the link.
-2. Open it and check that it lists jobs in the user's country and can be read without a paid plan. If it needs an account, suggest signing in, as for the default sites. The user signs in or creates the account.
+1. Use the link the user gave, saved in `search.sites`. If it is missing, ask for it instead of guessing an address, because lookalike sites exist. A link to a results page is useful too: keep its filters.
+2. Open it and check that it is the site they named, lists jobs in the user's country and can be read without a paid plan. If it needs an account, suggest signing in, as for the default sites. The user signs in or creates the account.
 3. If the site shows a bot check, or says that it forbids automated use, stop there. Tell the user and carry on with the other sites.
 
 ## Search and apply

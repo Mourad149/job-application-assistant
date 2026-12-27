@@ -4,7 +4,7 @@ A skill for Claude that finds jobs matching your keywords and applies to them in
 
 When a form asks something it doesn't know, it doesn't guess and doesn't stop: it parks the application, carries on, and asks you the open questions at the end, a few at a time. Then it goes back and finishes the parked applications.
 
-**Sites:** LinkedIn, Welcome to the Jungle, Indeed and Station F by default, plus the company career sites they link to. You can add other job sites or replace these. Sites you add have no dedicated guide, so results may vary.
+**Sites:** LinkedIn, Welcome to the Jungle, Indeed and Station F by default, plus the company career sites they link to. You can add other job sites by pasting their links, or replace these. Sites you add have no dedicated guide, so results may vary.
 
 ## How it works
 

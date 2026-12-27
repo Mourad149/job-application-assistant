@@ -24,14 +24,14 @@ If they decline to install anything, or no browser can be used here, work in *pr
 
 ### Choose the sites and suggest signing in
 
-In your first message, name the sites you will search and ask whether the user wants to add others or replace any of them. Give one or two examples that are common in their country. For a returning user, name the sites saved in `search.sites` instead. These are the defaults:
+In your first message, name the sites you will search and ask whether the user wants to add others or replace any of them, by pasting the link of each site to add. Give one or two examples that are common in their country. For a returning user, name the sites saved in `search.sites` instead. These are the defaults:
 
 - LinkedIn: <https://www.linkedin.com>
 - Welcome to the Jungle: <https://www.welcometothejungle.com>
 - Indeed: <https://www.indeed.com>, or their country's version
 - Station F: <https://jobs.stationf.co>, if it asks for an account
 
-If they do not answer, or `search.sites` is empty, use the defaults. Save the final list in `search.sites`, and search only the sites in it. Company sites that an offer links to are still fine.
+If they do not answer, or `search.sites` is empty, use the defaults. If they name a site without its link, ask for the link once, and start with the other sites meanwhile. Save the final list in `search.sites`, with the link for each added site, and search only the sites in it. Company sites that an offer links to are still fine.
 
 In the same message, suggest signing in to those sites in that same Chrome window. Say why in one line: being signed in everywhere gives more offers, shows where they already applied, and avoids stops in the middle of the run. Offer to open the pages in tabs, and open them only if they agree. They sign in or create accounts themselves. If they already named their sites, use those and do not ask again.
 
