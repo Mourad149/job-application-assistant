@@ -2,15 +2,15 @@
 
 A skill for Claude that finds jobs matching your keywords and applies to them in your own browser, with a cover letter adapted to each offer.
 
-When a form asks something it doesn't know, it doesn't guess and doesn't stop: it parks the application, carries on, and asks you all the open questions once at the end. Then it goes back and finishes the parked applications.
+When a form asks something it doesn't know, it doesn't guess and doesn't stop: it parks the application, carries on, and asks you the open questions at the end, a few at a time. Then it goes back and finishes the parked applications.
 
 **Sites:** LinkedIn, Welcome to the Jungle, Indeed, Station F, and the company career sites they link to.
 
 ## How it works
 
-1. You give it keywords, your CV (one per language if you have them), a generic cover letter, the contract types you accept (permanent, fixed-term, freelance, internship...), and your limits (location, salary, start date).
+1. You give it your CV and a generic cover letter, and answer six short questions: jobs and places, contract types, salary, start date, work authorization, and whether to review each application. It reads the rest from your CV.
 2. It reads each offer in full, and applies, skips with a reason, or parks it. It keeps going until you stop it, or until there are no more results.
-3. You answer the grouped questions. Each answer is saved, so you are asked only once.
+3. You answer the few questions that only you can answer, or skip them. Each answer is saved, so you are asked only once.
 4. It finishes the parked applications and gives you a report.
 
 By default you approve each application before it is sent. You can switch that off.

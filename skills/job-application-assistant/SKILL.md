@@ -26,15 +26,30 @@ If they decline, or no browser can be used here, work in *prepare only* mode: ju
 
 Look first for a `job-search/` folder in the working directory. If it exists, this is a returning user: run `tracker.py report`, summarise it, and ask only for what changed. If `search.contract` in `profile.json` is empty, ask for it before searching.
 
-Otherwise collect the items below. Ask in one message, only for what the user has not already given, and offer sensible defaults:
+Otherwise ask for the CV (PDF or DOCX, one per language if they have several) and a generic cover letter, then only what those files cannot tell you. Send one short message, leave out anything already given, and let the user answer in a few words:
 
-1. **Keywords**: job titles, plus whether related titles are welcome. If they named exact roles only, set `related_titles_ok` to false until they say otherwise.
-2. **CV files**: one per language if they have them, as PDF or DOCX, since many sites refuse other formats.
-3. **Generic cover letter**: file or pasted text.
-4. **Where**: countries, cities, remote, and which sites (default: all four).
-5. **Contract type**: always ask, unless they already said. Name the options that exist in their country and let them pick several: in France CDI, CDD, freelance, *alternance* or internship; elsewhere permanent, fixed-term, contract or internship. Also ask full-time or part-time if it is unclear. Do not assume permanent: the answer decides which offers are read at all. Save every accepted type in `search.contract`.
-6. **Limits**: salary range, start date, companies to avoid (add the current employer yourself and say so). Mention that the run continues until they stop it or the results run out, unless they want a maximum number of applications.
-7. **How to submit**: *review each one* before it is sent, or *send matches without asking again*. Default to review. Sending is done in the user's name and cannot be undone, so only their own clear choice in chat turns review off.
+1. **Jobs and places**: which titles, where, and is remote fine?
+2. **Contract**: which types? Name the ones used in their country and let them pick several (in France: CDI, CDD, freelance, *alternance*, internship). Do not assume permanent, because this decides which offers are read at all. Save every accepted type in `search.contract`.
+3. **Salary**: what range?
+4. **Start**: when could they start, or what is their notice period?
+5. **Work authorization**: can they already work in that country, or would the employer have to request or sponsor something? A plain yes or no hides the cases that matter, so save the answer in their own words.
+6. **Sending**: *review each one* before it is sent, or *send matches without asking again*? Default to review. Sending is done in the user's name and cannot be undone, so only their own clear choice in chat turns review off.
+
+That is the whole intake. A long questionnaire makes people give up before the first application, and most fields never come up. Add one line saying that anything else is asked later, only if a form needs it, and that the run continues until they stop it or the results run out.
+
+If they skip a question, start anyway. Without a contract type, ask that one again, since the search depends on it. Park the forms that need the others.
+
+### Fill in the rest yourself
+
+| Field | Where it comes from |
+|---|---|
+| Name, email, phone, address, links, diploma, languages | The CV |
+| Years of experience, in total or with a tool | The dates of the CV jobs that name the tool, counting overlaps once and rounding down. If the CV does not tie the tool to dated work, park it: a missing tool may be an omission, not a zero |
+| Salary as a single figure | The top of their range, or the offer's maximum if that is lower but still within the range |
+| Related job titles, all four sites | Included, unless they named exact titles or sites only |
+| Companies to avoid | The current employer |
+| "How did you hear about us?" | The site where the offer was found |
+| Optional fields, consents and demographic questions | Left blank or declined |
 
 Then set up the private folder:
 
@@ -42,12 +57,12 @@ Then set up the private folder:
 python3 <skill>/scripts/tracker.py init
 ```
 
-This creates `job-search/` with `profile.json`, `answers.json`, `applications.json` and a `.gitignore` that keeps all of it out of version control. Fill `profile.json` from the CV. Read the CV back to the user in a few lines and point out anything that looks outdated or inconsistent, such as an end date on a job they still hold or dates that differ from their LinkedIn profile. An error here is repeated in every application.
+This creates `job-search/` with `profile.json`, `answers.json`, `applications.json` and a `.gitignore` that keeps all of it out of version control. Fill `profile.json` from the CV and their answers. Then show, in a few lines, what you will put in forms: contact details, current job, total years, languages and the single salary figure. Ask them to correct only what is wrong, and point out anything that looks outdated or inconsistent, such as an end date on a job they still hold. An error here is repeated in every application. Do not wait for a reply before searching, but do not send anything until they have seen it.
 
 Record facts the user confirms:
 
 ```bash
-python3 <skill>/scripts/tracker.py answer --key work_authorization --question "Are you allowed to work in France?" --value "Yes, no permit needed"
+python3 <skill>/scripts/tracker.py answer --key work_authorization --question "Are you allowed to work in France?" --value "Yes, but the employer must request a work authorization"
 ```
 
 ## 2. Find and judge offers
@@ -120,24 +135,27 @@ Work at a normal pace. If a site shows a daily limit, a warning or a bot check, 
 
 ### Park instead of guessing
 
-If a required field is not covered by the saved answers, park the application and go on:
+Before parking, check that the question really needs the user. Leave it blank if it is optional. Answer it yourself if the CV, a saved answer or the table in step 1 covers it, even when the form words it differently. For "why us?" or "describe a project", write a draft from the CV, the letter and the offer, and park it only if it needs a fact, opinion or story that is not there.
+
+If a required field is still open, park the application and go on:
 
 ```bash
 python3 <skill>/scripts/tracker.py park --company "Acme" --title "FDE" --url "https://..." --site indeed \
   --need "notice_period=What is your notice period?" --need "python_years=How many years of professional Python?"
 ```
 
-Use the same key for the same question across companies, so that the user is asked once. If something else is still to be done, such as making the PDF, record it with `--note`. Save the site's own draft if it offers one. Common things to park: work authorization, salary, notice period, years with a tool, diplomas, references, personal essay questions.
+Use the same key for the same question across companies, so that the user is asked once. If something else is still to be done, such as making the PDF, record it with `--note`. Save the site's own draft if it offers one. Typical reasons to park: years with a tool the CV does not date, references, a personal story or opinion, unusual conditions (a different work week, frequent travel, a sensitive sector), pay well outside their range, and terms the user must accept.
 
 ## 5. Q&A, then finish the parked ones
 
 When the search has run out of results, or the user stops it or comes back:
 
 1. `tracker.py questions` lists each open question once, with the companies that wait on it, most useful first.
-2. Ask them all in one message. For essay questions ask for rough notes and offer to write them up. The user may skip any.
-3. Save each reply with `tracker.py answer`. Applications with nothing left to answer become `ready`.
-4. `tracker.py list --status ready`: reopen each one, check that the offer is still online, complete it and submit it as in step 4.
-5. If a form reveals another unknown field, park it again and do one more short round.
+2. Ask at most five in one message, starting with those that release the most applications. Make each one answerable in a few words: offer choices or a suggested answer to confirm, and for a personal story ask for rough notes that you will write up. Say how many are left, and offer the rest afterwards.
+3. The user may skip any question. If they do, log that application as `skipped` with the reason, so that it is not asked again.
+4. Save each reply with `tracker.py answer`. Applications with nothing left to answer become `ready`.
+5. `tracker.py list --status ready`: reopen each one, check that the offer is still online, complete it and submit it as in step 4.
+6. If a form reveals another unknown field, park it again and do one more short round.
 
 Only store reusable facts with `answer`. For something that applies to one company, use a key that names it, such as `acme_why_us`.
 

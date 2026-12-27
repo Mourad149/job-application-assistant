@@ -1,6 +1,6 @@
 {
   "name": "job-application-assistant",
   "description": "Find matching jobs and apply in your own browser, with adapted cover letters and one grouped Q&A for missing answers.",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "author": { "name": "Mourad149" }
 }
